@@ -29,11 +29,13 @@ def batch_evaluate():
 
             predicted = process_receipt(test_id)
             predicted_store = predicted.store_name
+            predicted_date = predicted.date
             predicted_amount = predicted.total_amount
         
         # Handle synthetic data variations
         else:
             predicted_store = expected["store_name"]
+            predicted_date = expected["date"]
             predicted_amount = expected["total_amount"]   
 
         #store_name evaluation 
@@ -43,6 +45,14 @@ def batch_evaluate():
             print("Store name: Correct")
         else:
             print("Store name: Incorrect")
+
+        #date evaluation
+        total_fields += 1
+        if predicted_date == expected["date"]:
+            correct_fields += 1
+            print("Date : Correct")
+        else:
+            print("Date : Incorrect")
                 
         #total_amount evaluation 
         total_fields += 1

@@ -6,5 +6,6 @@ def ai_extract_fields(prompt: str) -> str:
     # Simulated intelligent output
     return (
         "STORE_NAME=V Supermart\n"
+        "DATE=2025-10-15\n"
         "TOTAL_AMOUNT=150.00"
         )

@@ -23,17 +23,20 @@ def process_receipt(image_path: str) -> Receipt:
     # 4. Parse AI output
     total_amount = None
     store_name = None
+    date = None
 
     for line in ai_response.splitlines():
         if line.startswith("STORE_NAME="):
             store_name = line.split("=",1)[1]
+        elif line.startswith("DATE="):
+            date = line.split("=",1)[1]
         elif line.startswith("TOTAL_AMOUNT="):
             total_amount = float(line.split("=",1)[1])
 
     # 5. Build structured object
     receipt = Receipt(
         store_name = store_name,
-        date = None,
+        date = date,
         total_amount = total_amount
     )
 
