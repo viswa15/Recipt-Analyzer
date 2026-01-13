@@ -1,9 +1,11 @@
 from PIL import Image
 import pytesseract
+import json 
 
 from schema import Receipt
 from ai_prompt import build_prompt
-from ai_stub import ai_extract_fields
+# from ai_stub import ai_extract_fields
+from real_llm_client import extract_receipt_fields 
 
 
 #explicit tesseract path
@@ -13,31 +15,27 @@ def process_receipt(image_path: str) -> Receipt:
     # 1. OCR
     image = Image.open(image_path)
     ocr_text = pytesseract.image_to_string(image)
+    # print("OCR TEXT:", ocr_text)
 
     # 2. AI Prompt
     prompt = build_prompt(ocr_text)
 
     # 3. AI Extraction (stubbed)
-    ai_response = ai_extract_fields(prompt)
+    ai_response = extract_receipt_fields(prompt)
+
+    print("\nRAW AI RESPONSE:")
+    print(ai_response)
+    print("-" * 50)
+
 
     # 4. Parse AI output
-    total_amount = None
-    store_name = None
-    date = None
-
-    for line in ai_response.splitlines():
-        if line.startswith("STORE_NAME="):
-            store_name = line.split("=",1)[1]
-        elif line.startswith("DATE="):
-            date = line.split("=",1)[1]
-        elif line.startswith("TOTAL_AMOUNT="):
-            total_amount = float(line.split("=",1)[1])
+    data = json.loads(ai_response)
 
     # 5. Build structured object
     receipt = Receipt(
-        store_name = store_name,
-        date = date,
-        total_amount = total_amount
+        store_name = data.get("store_name"),
+        date = data.get("date"),
+        total_amount = data.get("total_amount")
     )
 
     return receipt
