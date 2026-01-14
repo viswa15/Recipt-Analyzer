@@ -1,5 +1,5 @@
-from receipt_pipeline import process_receipt
-from ground_truth import GROUND_TRUTH 
+from backend.app.pipeline.receipt_pipeline import process_receipt
+from backend.app.evaluation.ground_truth import GROUND_TRUTH 
 
 def evaluate_receipt(image_path: str):
     predicted = process_receipt(image_path)

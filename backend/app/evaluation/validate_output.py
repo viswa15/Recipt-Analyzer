@@ -1,4 +1,4 @@
-from schema import Recipt
+from backend.app.models.receipt import Receipt
 
 #simulated AI output
 ai_output = {
@@ -7,6 +7,6 @@ ai_output = {
     "total_amount" : 150.00
 }
 
-recipt = Recipt(**ai_output)
+recipt = Receipt(**ai_output)
 print("Validated Receipt Object:")
 print(recipt)

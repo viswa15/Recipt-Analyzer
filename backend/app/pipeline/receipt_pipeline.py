@@ -2,10 +2,11 @@ from PIL import Image
 import pytesseract
 import json 
 
-from schema import Receipt
-from ai_prompt import build_prompt
-# from ai_stub import ai_extract_fields
-from real_llm_client import extract_receipt_fields 
+
+from backend.app.models.receipt import Receipt
+from backend.app.ai.prompt import build_prompt
+from backend.app.ai.llm_client import extract_receipt_fields
+
 
 
 #explicit tesseract path

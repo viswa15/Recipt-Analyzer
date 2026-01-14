@@ -1,6 +1,6 @@
-from synthetic_data import generate_synthetic_ground_truth
-from receipt_pipeline import process_receipt 
-from ground_truth import GROUND_TRUTH
+from backend.app.evaluation.synthetic_data import generate_synthetic_ground_truth
+from backend.app.pipeline.receipt_pipeline import process_receipt 
+from backend.app.evaluation.ground_truth import GROUND_TRUTH
 import os 
 
 def batch_evaluate():
